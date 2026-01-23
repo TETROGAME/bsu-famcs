@@ -97,7 +97,7 @@ public class Main extends Application {
                             double result = converter.convert(from, to, amount);
                             lines.add(String.format("%.2f %s", result, to));
                         } catch (Exception ex) {
-                            lines.add(String.format("- %s: курс не найден", to));
+                            lines.add(String.format("Курс %s не найден", to));
                         }
                     }
 
