@@ -52,7 +52,7 @@ public class CurrencyConverter {
             throw new Exception("Не найден курс для " + from + " -> " + to);
         }
 
-        int SLEEPTIME_SECONDS = 3;
+        int SLEEPTIME_SECONDS = 1;
         TimeUnit.SECONDS.sleep(SLEEPTIME_SECONDS);
 
         return amount * rate;
