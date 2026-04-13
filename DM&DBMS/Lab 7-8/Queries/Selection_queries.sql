@@ -77,7 +77,7 @@ HAVING COUNT(DISTINCT st.store_id) = (
 -- 8. Среднее количество товаров в одном чеке (по строкам и по единицам товара)
 WITH SalesInfo AS (
     SELECT sl.sale_id,
-           COUNT(sl.product_id) AS Positions_count,
+           COUNT(DISTINCT sl.product_id) AS Positions_count,
            SUM(sl.quantity) AS Total_quantity
     FROM Sales_lines AS sl
     GROUP BY sl.sale_id
