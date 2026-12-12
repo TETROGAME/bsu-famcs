@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Калькулятор функции</string>
+    <string name="title_result">Результат</string>
+    <string name="title_about">О приложении</string>
+    <string name="formula">Y = 3x² − 7b/(7a) + b</string>
+    <string name="hint_x">Значение x</string>
+    <string name="hint_a">Значение a (не равно 0)</string>
+    <string name="hint_b">Значение b</string>
+    <string name="precision">Знаков после запятой</string>
+    <string name="precision_2">2</string>
+    <string name="precision_4">4</string>
+    <string name="precision_6">6</string>
+    <string name="show_steps">Показывать решение в этом окне</string>
+    <string name="calculate">Вычислить</string>
+    <string name="clear">Очистить</string>
+    <string name="details">Открыть экран результата</string>
+    <string name="result_placeholder">Результат появится здесь</string>
+    <string name="gesture_hint">Свайп влево — следующий экран, свайп вправо — назад. Долгое нажатие на результат — очистка полей.</string>
+    <string name="err_empty">Введите число</string>
+    <string name="err_invalid">Недопустимое число</string>
+    <string name="err_input">Недопустимые данные: исправьте выделенные поля</string>
+    <string name="err_no_result">Сначала выполните вычисление</string>
+    <string name="back">Назад</string>
+    <string name="open_about">О приложении</string>
+    <string name="about_text">Лабораторная работа №8. Мобильное приложение, Java.\nГруппа 7б, вариант 10.\n\nВычисляется функция\nY = (3x² − 7b/7a) + b\n\nПри a = 0 вычисление невозможно: приложение сообщает о недопустимой операции.\n\nЖесты: свайп влево открывает следующий экран, свайп вправо возвращает назад.</string>
+</resources>
