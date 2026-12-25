@@ -1,0 +1,5 @@
+Theory/
+__pycache__/
+main
+main_test
+.~lock*
