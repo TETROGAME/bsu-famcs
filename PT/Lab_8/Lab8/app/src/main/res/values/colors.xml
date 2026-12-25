@@ -1,0 +1,7 @@
+<resources>
+    <color name="surface">#121612</color>
+    <color name="surface_variant">#1E241E</color>
+    <color name="primary">#8AC68E</color>
+    <color name="button">#2C382B</color>
+    <color name="icon_background">#1E241E</color>
+</resources>
