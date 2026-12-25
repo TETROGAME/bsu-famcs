@@ -1,0 +1,595 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[russian, english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{russian}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\babelfont{sf}{Noto Sans}
+\babelfont{tt}{Noto Sans Mono}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\definecolor{codebg}{rgb}{0.96,0.96,0.96}
+\definecolor{codeframe}{rgb}{0.8,0.8,0.8}
+\definecolor{keyword}{rgb}{0.0,0.2,0.6}
+\definecolor{comment}{rgb}{0.25,0.5,0.35}
+
+\lstset{
+    language=Python,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{keyword}\bfseries,
+    commentstyle=\color{comment}\itshape,
+    showstringspaces=false,
+    breaklines=true,
+    columns=fixed,
+    keepspaces=true,
+    basewidth=0.5em,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    tabsize=4,
+    extendedchars=true,
+}
+
+\newtheorem*{theorem}{Теорема}
+\newtheorem*{cor}{Следствие}
+
+\begin{document}
+
+\begin{titlepage}
+    \begin{center}
+        \textsc{МИНИСТЕРСТВО ОБРАЗОВАНИЯ РЕСПУБЛИКИ БЕЛАРУСЬ\\
+        БЕЛОРУССКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ\\[5mm]
+        Факультет прикладной математики и информатики\\[2mm]
+        Кафедра компьютерных технологий и систем}
+        
+        \vfill
+        
+        \textbf{\Large Отчёт по управляемой самостоятельной работе\\[4mm]
+        «Применение принципа сжимающих отображений в нормированных векторных пространствах»\\[6mm]
+        Вариант 22}
+        \\[20mm]
+    \end{center}
+    
+    \hfill
+    \begin{minipage}{.45\textwidth}
+        Выполнил:\\[2mm] 
+        Тимошенко Никита Михайлович\\
+        студент 3 курса 7б группы\\[5mm]
+        
+        Преподаватель:\\[2mm] 
+        Чеб Елена Сергеевна
+    \end{minipage}%
+    \vfill
+    \begin{center}
+        Минск, 2026 г.
+    \end{center}
+\end{titlepage}
+
+\newpage
+\section*{ПРИНЦИП СЖИМАЮЩИХ ОТОБРАЖЕНИЙ В БАНАХОВЫХ ПРОСТРАНСТВАХ}
+
+Пусть в банаховом пространстве $E$ действует отображение $f$.
+
+\medskip
+\noindent $\bullet$ \textit{Точка $x^* \in E$ называется \textbf{неподвижной точкой} отображения $f$, если}
+$$f(x^*) = x^*.$$
+Таким образом, неподвижные точки $f$ — это решения уравнения
+$$x = f(x),$$
+а поскольку к такому виду довольно часто удается преобразовать уравнение $F(x) = 0$, где $F: X \to Y$, причем $X, Y$ являются банаховыми пространствами, то важность определения неподвижных точек не вызывает сомнения.
+
+\medskip
+\noindent $\bullet$ \textit{Отображение $f$ называется \textbf{сжимающим (сжатием)}, если существует константа $\alpha \in \mathbb{R}$, $0 < \alpha < 1$, такая, что}
+$$\|f(x) - f(y)\|_E \le \alpha \|x - y\|_E, \quad \forall x, y \in E.$$
+\textit{Число $\alpha$ называется \textbf{коэффициентом сжатия}.}
+
+\begin{theorem}
+Пусть отображение $f$ отображает замкнутое в банаховом пространстве $E$ множество $M$ в себя и является на $M$ сжимающим с коэффициентом сжатия $\alpha$. Тогда на множестве $M$ отображение $f$ имеет единственную неподвижную точку $x^*$, которая может быть найдена методом последовательных приближений
+$$x_n = f(x_{n-1}), \quad n = 1, 2, \ldots$$
+где $(x_n) \subset M$ и $x_n \to x^*$ при $n \to \infty$. Кроме того, справедлива оценка скорости сходимости:
+$$\|x_n - x^*\| \le \frac{\alpha^n}{1 - \alpha} \|x_0 - x_1\|.$$
+\end{theorem}
+
+\begin{cor}
+Пусть $f$ отображает банахово пространство $E$ само на себя и является сжатием. Тогда $f$ имеет единственную неподвижную точку, которая может быть найдена методом последовательных приближений.
+\end{cor}
+
+Метод последовательных приближений позволяет построить приближенное решение уравнения $x = f(x)$. Поскольку точное решение уравнения, как правило, неизвестно, то для организации итерационного процесса используют следующие оценки точности:
+\begin{itemize}
+    \item априорная оценка:
+    $$\|x_n - x^*\| \le \frac{\alpha^n}{1 - \alpha} \|x_0 - x_1\|;$$
+    \item апостериорная оценка:
+    $$\|x_n - x^*\| \le \frac{\alpha}{1 - \alpha} \|x_{n-1} - x_n\|.$$
+\end{itemize}
+
+С помощью априорной оценки можно предварительно оценить достаточное число итераций для нахождения приближенного решения с заданной точностью $\varepsilon$ из неравенства
+$$\frac{\alpha^n}{1 - \alpha} \|x_0 - x_1\| \le \varepsilon,$$
+откуда
+$$n_{apr} = \left[ \log_\alpha \frac{\varepsilon (1 - \alpha)}{\|x_0 - x_1\|} \right] + 1.$$
+Апостериорная оценка используется непосредственно в процессе итераций, где на каждом шаге сравнивают соседние приближения по условию:
+$$\frac{\alpha}{1 - \alpha} \|x_n - x_{n-1}\| \le \varepsilon.$$
+Фактическое число итераций всегда не превышает $n_{apr}$.
+
+\begin{cor}
+Пусть отображение $f$ отображает замкнутое выпуклое множество $M \subset E$ в себя, причем на $M$ оно непрерывно дифференцируемо и $\|f'(x)\|_E \le \alpha < 1$. Тогда справедливы утверждения теоремы о неподвижной точке.
+\end{cor}
+
+\section*{ПРИМЕНЕНИЕ ПРИНЦИПА СЖИМАЮЩИХ ОТОБРАЖЕНИЙ ДЛЯ РЕШЕНИЯ УРАВНЕНИЙ}
+
+Пусть задано уравнение
+$$x = f(x),$$
+где $f: [a, b] \to [a, b]$.
+
+\begin{theorem}
+Пусть $f$ удовлетворяет условию Липшица с константой $L < 1$. Тогда уравнение $x = f(x)$ имеет единственное решение $x^* \in [a, b]$, которое может быть найдено методом последовательных приближений $x_n = f(x_{n-1})$, $n = 1, 2, \ldots$
+\end{theorem}
+
+Рассмотрим применение теоремы к решению уравнения, заданного в общем виде:
+$$g(x) = 0.$$
+Предположим, что функция $g(x) \in C^{(1)}[a, b]$, т. е. является непрерывно дифференцируемой. Пусть на отрезке $[a, b]$ выполнены ограничения:
+$$0 < k_1 \le g'(x) \le k_2 \quad \text{или} \quad 0 < k_1 \le -g'(x) \le k_2.$$
+Перепишем исходное уравнение в виде:
+$$x = x - \lambda g(x) \quad \text{или} \quad x = f(x),$$
+где $f(x) = x - \lambda g(x)$. С помощью данных ограничений выберем параметр $\lambda$ таким образом, чтобы отображение $f$ переводило отрезок $[a, b]$ в себя и при этом являлось сжимающим.
+
+В случае положительной производной ($0 < k_1 \le g'(x) \le k_2$) имеем:
+$$1 - \lambda k_2 \le f'(x) = 1 - \lambda g'(x) \le 1 - \lambda k_1.$$
+В качестве оптимального параметра $\lambda$ выбирается точка минимума функции $h(\lambda) = \max \{|1 - \lambda k_1|, |1 - \lambda k_2|\}$:
+$$\lambda^* = \frac{2}{k_1 + k_2}.$$
+Если же производная отрицательна ($-k_2 \le g'(x) \le -k_1 < 0$), то параметр выбирается со знаком минус:
+$$\lambda^* = -\frac{2}{k_1 + k_2}.$$
+В обоих случаях справедлива оценка для модуля производной отображения:
+$$|f'(x)| \le \frac{k_2 - k_1}{k_2 + k_1} = \alpha < 1.$$
+
+\newpage
+\section*{ЗАДАЧА 1 (Вариант 22)}
+
+\textbf{Условие:} Приводя уравнение
+$$x^4 + 10x^3 - 1 = 0 \eqno(1)$$
+к виду, для которого справедлив принцип сжимающих отображений, найти корни уравнения с точностью $\varepsilon = 10^{-4}$. Составить алгоритм и написать программный код, реализующий метод последовательных приближений, предусматривающий:
+\begin{itemize}
+    \item построение графика $g(x)$;
+    \item вычисление априорной оценки количества итераций;
+    \item вывод на печать последней итерации и ее номера.
+\end{itemize}
+
+\subsection*{Аналитическое исследование и отделение корней}
+Обозначим левую часть уравнения (1) как $g(x) = x^4 + 10x^3 - 1$. Функция $g(x) \in C^{(1)}(\mathbb{R})$, найдем её производную:
+$$g'(x) = 4x^3 + 30x^2 = 2x^2(2x + 15).$$
+Критические точки функции: $x = 0$ (точка перегиба) и $x = -7.5$ (точка локального минимума). При $x \to \pm\infty$ имеем $g(x) \to +\infty$, а так как $g(0) = -1 < 0$, уравнение имеет ровно два вещественных корня: один положительный и один отрицательный.
+
+\subsubsection*{1. Нахождение положительного корня $x^*_1$}
+Рассмотрим отрезок $[0.4, 0.5]$. Вычислим значения функции на концах отрезка:
+$$g(0.4) = (0.4)^4 + 10(0.4)^3 - 1 = 0.0256 + 0.64 - 1 = -0.3344 < 0,$$
+$$g(0.5) = (0.5)^4 + 10(0.5)^3 - 1 = 0.0625 + 1.25 - 1 = 0.3125 > 0.$$
+Поскольку функция меняет знак, положительный корень принадлежит отрезку $[0.4, 0.5]$.
+На данном отрезке производная $g'(x) = 4x^3 + 30x^2 > 0$ и монотонно возрастает. Оценим её значения на краях отрезка:
+$$k_1 = g'(0.4) = 4(0.4)^3 + 30(0.4)^2 = 0.256 + 4.8 = 5.056,$$
+$$k_2 = g'(0.5) = 4(0.5)^3 + 30(0.5)^2 = 0.5 + 7.5 = 8.0.$$
+Таким образом, на отрезке $[0.4, 0.5]$ выполняется $5.056 \le g'(x) \le 8.0$.
+
+Вычислим параметр $\lambda$ и коэффициент сжатия $\alpha$:
+$$\lambda = \frac{2}{k_1 + k_2} = \frac{2}{5.056 + 8.0} = \frac{2}{13.056} \approx 0.153186,$$
+$$\alpha = \frac{k_2 - k_1}{k_2 + k_1} = \frac{8.0 - 5.056}{8.0 + 5.056} = \frac{2.944}{13.056} \approx 0.225490 < 1.$$
+Сжимающее отображение принимает вид:
+$$f_1(x) = x - 0.153186 \cdot (x^4 + 10x^3 - 1).$$
+Проверим, что $f_1$ переводит отрезок в себя: $f_1(0.4) \approx 0.4512$, $f_1(0.5) \approx 0.4521$, оба значения лежат в $[0.4, 0.5]$, а $|f_1'(x)| \le \alpha < 1$.
+
+Выберем начальное приближение $x_0 = 0.5 \in [0.4, 0.5]$. Тогда первое приближение:
+$$x_1 = f_1(0.5) = 0.5 - 0.153186 \cdot 0.3125 \approx 0.452129.$$
+
+\subsubsection*{2. Нахождение отрицательного корня $x^*_2$}
+Вычислим значения функции вблизи $x = -10$:
+$$g(-10.00) = 10000 - 10000 - 1 = -1 < 0,$$
+$$g(-10.01) = (-10.01)^4 + 10(-10.01)^3 - 1 \approx 10040.06 - 10030.03 - 1 \approx 9.03 > 0.$$
+Поскольку функция меняет знак, отрицательный корень принадлежит отрезку $[-10.01, -10.00]$. На этом отрезке производная $g'(x) = 4x^3 + 30x^2 < 0$:
+$$g'(-10.00) = 4(-1000) + 30(100) = -1000,$$
+$$g'(-10.01) = 4(-10.01)^3 + 30(-10.01)^2 \approx -4012.012 + 3006.003 = -1006.009.$$
+Таким образом, $-1006.009 \le g'(x) \le -1000$, то есть $k_1 = 1000$, $k_2 = 1006.009$. Так как производная отрицательна, параметр $\lambda$ выбираем со знаком минус:
+$$\lambda = -\frac{2}{k_1 + k_2} = -\frac{2}{2006.009} \approx -0.000997,$$
+$$\alpha = \frac{k_2 - k_1}{k_2 + k_1} = \frac{6.009}{2006.009} \approx 0.002996 < 1.$$
+Сжимающее отображение для второго корня имеет вид:
+$$f_2(x) = x + 0.000997 \cdot (x^4 + 10x^3 - 1).$$
+Проверим, что $f_2$ переводит отрезок в себя: $f_2(-10.00) \approx -10.00100$, $f_2(-10.01) \approx -10.00100$, оба значения лежат в $[-10.01, -10.00]$. Начальное приближение: $x_0 = -10.0$.
+
+\subsection*{Программный код и результаты (Задача 1)}
+
+\begin{lstlisting}
+import numpy as np
+import math
+import matplotlib.pyplot as plt
+
+# Исходная функция g(x) = x^4 + 10x^3 - 1
+def g(x):
+    return x**4 + 10 * x**3 - 1
+
+# Априорная оценка количества итераций
+def apriori(x_0, x_1, epsilon, alpha):
+    return math.floor(math.log(epsilon * (1 - alpha) / abs(x_0 - x_1), alpha)) + 1
+
+# Апостериорная оценка погрешности
+def aposteriori(x_n, x_n1, alpha):
+    return alpha / (1 - alpha) * abs(x_n - x_n1)
+
+# Метод последовательных приближений
+def msa(f_func, x_0, alpha, epsilon):
+    iterations = 0
+    x_prev = x_0
+    x_curr = f_func(x_prev)
+    while True:
+        iterations += 1
+        if aposteriori(x_curr, x_prev, alpha) <= epsilon:
+            break
+        x_prev = x_curr
+        x_curr = f_func(x_prev)
+    return x_curr, iterations
+
+epsilon = 1e-4
+
+# ---------------------------------------------------------
+# 1. Нахождение положительного корня на отрезке [0.4, 0.5]
+# ---------------------------------------------------------
+k1_pos, k2_pos = 5.056, 8.0
+lam_pos = 2.0 / (k1_pos + k2_pos)
+alpha_pos = (k2_pos - k1_pos) / (k2_pos + k1_pos)
+
+f_pos = lambda x: x - lam_pos * g(x)
+x0_pos = 0.5
+
+n_apr_pos = apriori(x0_pos, f_pos(x0_pos), epsilon, alpha_pos)
+sol_pos, iter_pos = msa(f_pos, x0_pos, alpha_pos, epsilon)
+
+print("=== Положительный корень (отрезок [0.4, 0.5]) ===")
+print(f"Параметр lambda: {lam_pos:.8f}")
+print(f"Коэффициент сжатия alpha: {alpha_pos:.8f}")
+print(f"apriori number of iterations: {n_apr_pos}")
+print(f"aposteriori number of iterations: {iter_pos}")
+print(f"solution: {sol_pos:.10f}\n")
+
+# ---------------------------------------------------------
+# 2. Нахождение отрицательного корня на отрезке [-10.01, -10.00]
+# ---------------------------------------------------------
+k1_neg, k2_neg = 1000.0, 1006.009
+lam_neg = -2.0 / (k1_neg + k2_neg)
+alpha_neg = (k2_neg - k1_neg) / (k2_neg + k1_neg)
+
+f_neg = lambda x: x - lam_neg * g(x)
+x0_neg = -10.0
+
+n_apr_neg = apriori(x0_neg, f_neg(x0_neg), epsilon, alpha_neg)
+sol_neg, iter_neg = msa(f_neg, x0_neg, alpha_neg, epsilon)
+
+print("=== Отрицательный корень (отрезок [-10.01, -10.00]) ===")
+print(f"Параметр lambda: {lam_neg:.8f}")
+print(f"Коэффициент сжатия alpha: {alpha_neg:.8f}")
+print(f"apriori number of iterations: {n_apr_neg}")
+print(f"aposteriori number of iterations: {iter_neg}")
+print(f"solution: {sol_neg:.10f}")
+
+# ---------------------------------------------------------
+# Построение графиков функции g(x)
+# ---------------------------------------------------------
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+
+# График в окрестности положительного корня
+x_pos_vals = np.linspace(0.0, 0.7, 200)
+ax1.plot(x_pos_vals, g(x_pos_vals), label=r"$g(x) = x^4 + 10x^3 - 1$", color="blue")
+ax1.axhline(0, color="black", linestyle="--", linewidth=1)
+ax1.scatter([sol_pos], [0], color="red", zorder=5, label=f"x* = {sol_pos:.4f}")
+ax1.set_title("Отделение положительного корня")
+ax1.set_xlabel("x")
+ax1.set_ylabel("g(x)")
+ax1.grid(True)
+ax1.legend()
+
+# Общий график функции на [-10.5, 1.5]
+x_all_vals = np.linspace(-10.5, 1.5, 500)
+ax2.plot(x_all_vals, g(x_all_vals), label=r"$g(x) = x^4 + 10x^3 - 1$", color="green")
+ax2.axhline(0, color="black", linestyle="--", linewidth=1)
+ax2.scatter([sol_neg, sol_pos], [0, 0], color="red", zorder=5, label="Корни уравнения")
+ax2.set_title("Общий график функции g(x)")
+ax2.set_xlabel("x")
+ax2.set_ylabel("g(x)")
+ax2.grid(True)
+ax2.legend()
+
+plt.tight_layout()
+plt.savefig("pic_1.png", dpi=150)
+plt.show()
+\end{lstlisting}
+
+\noindent\textbf{Результат вывода программы:}
+\begin{verbatim}
+=== Положительный корень (отрезок [0.4, 0.5]) ===
+Параметр lambda: 0.15318627
+Коэффициент сжатия alpha: 0.22549020
+apriori number of iterations: 5
+aposteriori number of iterations: 3
+solution: 0.4572911895
+
+=== Отрицательный корень (отрезок [-10.01, -10.00]) ===
+Параметр lambda: -0.00099700
+Коэффициент сжатия alpha: 0.00299550
+apriori number of iterations: 1
+aposteriori number of iterations: 1
+solution: -10.0009970045
+\end{verbatim}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{pic_1.png}
+    \caption{График функции $g(x) = x^4 + 10x^3 - 1$}
+\end{figure}
+
+\noindent\textbf{Выводы по Задаче 1:}
+\begin{itemize}
+    \item Для положительного корня на отрезке $[0.4, 0.5]$: коэффициент сжатия $\alpha \approx 0.2255$, априорная оценка числа итераций $n_{apr} = 5$, фактическое (апостериорное) число итераций равно $3$, приближенное решение $x^*_1 \approx 0.4573$.
+    \item Для отрицательного корня на отрезке $[-10.01, -10.00]$: коэффициент сжатия $\alpha \approx 0.0030$, априорная и апостериорная оценки равны $1$ итерации, приближенное решение $x^*_2 \approx -10.0010$.
+\end{itemize}
+
+\newpage
+\section*{ПРИМЕНЕНИЕ ПРИНЦИПА СЖИМАЮЩИХ ОТОБРАЖЕНИЙ ДЛЯ РЕШЕНИЯ ИНТЕГРАЛЬНЫХ УРАВНЕНИЙ}
+
+Интегральными уравнениями называют уравнения относительно неизвестной функции, входящей под знак интеграла. Рассмотрим линейное неоднородное уравнение Фредгольма второго рода:
+$$x(t) - \lambda \int_a^b \mathcal{K}(t, s) x(s) \, ds = y(t), \quad t \in [a, b], \eqno(2)$$
+где $\mathcal{K}(t, s)$ — ядро интегрального уравнения, $y(t)$ — заданная правая часть, $\lambda$ — числовой параметр, $x(t)$ — искомая функция.
+
+Запишем уравнение (2) в операторном виде $x = F(x)$, где
+$$F(x)(t) = \lambda \int_a^b \mathcal{K}(t, s) x(s) \, ds + y(t).$$
+
+\begin{theorem}[разрешимость в $C{[a, b]}$]
+Пусть $\mathcal{K}(t, s)$ — непрерывная функция в квадрате $\Omega = [a, b] \times [a, b]$ и $M = \max_{(t, s) \in \Omega} |\mathcal{K}(t, s)|$. Тогда для любого $\lambda$ такого, что
+$$|\lambda| < \frac{1}{M(b - a)},$$
+интегральное уравнение Фредгольма второго рода имеет единственное решение в пространстве $C[a, b]$ для любой правой части $y(t) \in C[a, b]$.
+Более точная оценка коэффициента сжатия в пространстве $C[a, b]$ имеет вид:
+$$\alpha_C = |\lambda| \max_{a \le t \le b} \int_a^b |\mathcal{K}(t, s)| \, ds < 1.$$
+\end{theorem}
+
+В пространстве $L_2[a, b]$ условие сжимаемости оператора $F$ определяется через норму Гильберта—Шмидта ядра:
+$$\alpha_{L_2} = |\lambda| \left( \int_a^b \int_a^b |\mathcal{K}(t, s)|^2 \, ds \, dt \right)^{1/2} < 1.$$
+
+При численной реализации метода последовательных приближений интеграл на каждом шаге вычисляется по составной квадратурной формуле Симпсона на равномерной сетке $t_i = a + i \cdot h$, где $h = \frac{b - a}{m}$ ($m$ — четное число разбиений):
+$$\int_a^b f(s) \, ds \approx \frac{h}{3} \Big[ f(t_0) + f(t_m) + 4\big(f(t_1) + f(t_3) + \ldots + f(t_{m-1})\big) + 2\big(f(t_2) + f(t_4) + \ldots + f(t_{m-2})\big) \Big].$$
+
+\section*{ЗАДАЧА 3 (Вариант 22)}
+
+\textbf{Условие:} Выяснить, при каких значениях параметра $\lambda \ne 0$ к интегральному уравнению Фредгольма второго рода
+$$x(t) - \lambda \int_0^1 s(t^2 - 1) x(s) \, ds = t, \quad a = 0, \ b = 1,$$
+применим принцип сжимающих отображений в пространстве $C[0, 1]$ и в пространстве $L_2[0, 1]$. При $\lambda = \lambda_0$ найти приближенное решение уравнения с точностью $\varepsilon = 10^{-3}$ и сравнить его с точным решением. Составить алгоритм и написать программный код, реализующий метод последовательных приближений, предусматривающий:
+\begin{itemize}
+    \item приведение интегрального уравнения к специальному виду для применения метода последовательных приближений;
+    \item вычисление коэффициента сжатия;
+    \item вычисление априорной оценки количества итераций;
+    \item выбор начального приближения;
+    \item составление итерационного процесса в каждой фиксированной точке $t_i$ с приближенным вычислением интеграла по формуле Симпсона с шагом $0.05$;
+    \item вывод на печать номера последней итерации, апостериорной погрешности, значений и графика точного и приближенного решения.
+\end{itemize}
+
+\subsection*{1. Нахождение точного аналитического решения}
+Ядро интегрального уравнения $\mathcal{K}(t, s) = s(t^2 - 1)$ является вырожденным. Перепишем уравнение в виде:
+$$x(t) = \lambda (t^2 - 1) \int_0^1 s x(s) \, ds + t.$$
+Введем константу
+$$c = \int_0^1 s x(s) \, ds.$$
+Тогда решение выражается формулой:
+$$x(t) = \lambda c (t^2 - 1) + t.$$
+Подставим это выражение в определение константы $c$:
+$$c = \int_0^1 s \big[ \lambda c (s^2 - 1) + s \big] \, ds = \lambda c \int_0^1 (s^3 - s) \, ds + \int_0^1 s^2 \, ds.$$
+Вычислим определенные интегралы:
+$$\int_0^1 (s^3 - s) \, ds = \left. \left( \frac{s^4}{4} - \frac{s^2}{2} \right) \right|_0^1 = \frac{1}{4} - \frac{1}{2} = -\frac{1}{4}, \qquad \int_0^1 s^2 \, ds = \left. \frac{s^3}{3} \right|_0^1 = \frac{1}{3}.$$
+Получаем линейное алгебраическое уравнение относительно $c$:
+$$c = -\frac{\lambda}{4} c + \frac{1}{3} \implies c \left( 1 + \frac{\lambda}{4} \right) = \frac{1}{3} \implies c = \frac{4}{3(\lambda + 4)} \quad (\text{при } \lambda \ne -4).$$
+Следовательно, точное решение интегрального уравнения имеет вид:
+$$x^*(t) = \frac{4\lambda}{3(\lambda + 4)} (t^2 - 1) + t.$$
+
+\subsection*{2. Исследование в пространстве $C[0, 1]$}
+Запишем оператор $F: C[0, 1] \to C[0, 1]$:
+$$F(x)(t) = \lambda \int_0^1 s(t^2 - 1) x(s) \, ds + t.$$
+Оценим норму разности образов двух произвольных функций $x, z \in C[0, 1]$:
+\begin{align*}
+\|F(x) - F(z)\|_{C[0, 1]} &= \max_{0 \le t \le 1} \left| \lambda \int_0^1 s(t^2 - 1) (x(s) - z(s)) \, ds \right| \le \\
+&\le |\lambda| \max_{0 \le t \le 1} |t^2 - 1| \cdot \int_0^1 s \, ds \cdot \max_{0 \le s \le 1} |x(s) - z(s)| = \\
+&= |\lambda| \cdot 1 \cdot \frac{1}{2} \|x - z\|_{C[0, 1]} = \frac{|\lambda|}{2} \|x - z\|_{C[0, 1]}.
+\end{align*}
+Коэффициент сжатия в пространстве непрерывных функций равен:
+$$\alpha_C = \frac{|\lambda|}{2}.$$
+Условие сжатия $\alpha_C < 1$ выполняется при
+$$|\lambda| < 2 \quad (\lambda \ne 0).$$
+
+\subsection*{3. Исследование в пространстве $L_2[0, 1]$}
+Оценим норму разности в гильбертовом пространстве $L_2[0, 1]$ с помощью неравенства Коши—Буняковского:
+$$\|F(x) - F(z)\|_{L_2[0, 1]} \le |\lambda| \left( \int_0^1 \int_0^1 |s(t^2 - 1)|^2 \, ds \, dt \right)^{1/2} \|x - z\|_{L_2[0, 1]}.$$
+Вычислим двойной интеграл от квадрата ядра:
+$$\int_0^1 \int_0^1 s^2 (t^2 - 1)^2 \, ds \, dt = \left( \int_0^1 s^2 \, ds \right) \left( \int_0^1 (t^4 - 2t^2 + 1) \, dt \right) = \frac{1}{3} \cdot \left( \frac{1}{5} - \frac{2}{3} + 1 \right) = \frac{1}{3} \cdot \frac{8}{15} = \frac{8}{45}.$$
+Таким образом, коэффициент сжатия в $L_2[0, 1]$ равен:
+$$\alpha_{L_2} = |\lambda| \sqrt{\frac{8}{45}} = \frac{2\sqrt{2}}{3\sqrt{5}} |\lambda| \approx 0.421637 |\lambda|.$$
+Отображение является сжимающим в $L_2[0, 1]$ при условии $\alpha_{L_2} < 1$, то есть:
+$$|\lambda| < \sqrt{\frac{45}{8}} = \frac{3\sqrt{10}}{4} \approx 2.3717.$$
+
+\subsection*{4. Выбор параметра $\lambda_0$ и априорные оценки}
+Выберем значение параметра $\lambda_0 = \frac{1}{2} = 0.5$, которое удовлетворяет условиям сжимаемости в обоих пространствах ($0.5 < 2 < 2.3717$). При $\lambda_0 = 0.5$ точное решение равно:
+$$x^*(t) = \frac{4 \cdot 0.5}{3(0.5 + 4)} (t^2 - 1) + t = \frac{2}{13.5} (t^2 - 1) + t = \frac{4}{27}(t^2 - 1) + t.$$
+
+Выберем нулевое начальное приближение $x_0(t) = 0$. Тогда первая итерация дает:
+$$x_1(t) = F(x_0)(t) = t.$$
+
+\begin{itemize}
+    \item \textbf{В пространстве $C[0, 1]$:}
+    $$\alpha_C = \frac{0.5}{2} = 0.25, \qquad \|x_1 - x_0\|_{C[0, 1]} = \max_{0 \le t \le 1} |t| = 1.$$
+    Априорная оценка числа итераций для $\varepsilon = 10^{-3}$:
+    $$n_{apr}^{(C)} = \left[ \log_{0.25} \frac{10^{-3} (1 - 0.25)}{1} \right] + 1 = \left[ \log_{0.25} (0.00075) \right] + 1 = [5.19] + 1 = 6.$$
+    
+    \item \textbf{В пространстве $L_2[0, 1]$:}
+    $$\alpha_{L_2} = 0.5 \cdot \sqrt{\frac{8}{45}} = \sqrt{\frac{2}{45}} \approx 0.210819, \qquad \|x_1 - x_0\|_{L_2[0, 1]} = \left( \int_0^1 t^2 \, dt \right)^{1/2} = \frac{1}{\sqrt{3}} \approx 0.577350.$$
+    Априорная оценка числа итераций для $\varepsilon = 10^{-3}$:
+    $$n_{apr}^{(L_2)} = \left[ \log_{\alpha_{L_2}} \frac{10^{-3} (1 - \alpha_{L_2})}{1/\sqrt{3}} \right] + 1 = [4.23] + 1 = 5.$$
+\end{itemize}
+
+\newpage
+\subsection*{5. Листинг программы и численные результаты (Задача 3)}
+
+Ниже приведен код программы на языке Python, реализующий итерационный процесс на сетке с шагом $h = 0.05$ ($m = 20$). Интеграл в каждом узле $t_i$ вычисляется по формуле Симпсона от функции $\mathcal{K}(t_i, s)\,x_{n-1}(s)$.
+
+\begin{lstlisting}
+import numpy as np
+import math
+import matplotlib.pyplot as plt
+
+# Параметры сетки и уравнения (Вариант 22)
+# x(t) - lambda * \int_0^1 s*(t^2 - 1)*x(s) ds = t
+a = 0.0
+b = 1.0
+step = 0.05
+m = int((b - a) / step)  # m = 20
+grid = np.linspace(a, b, m + 1)
+
+lambda_0 = 0.5
+epsilon = 1e-3
+
+# Коэффициенты сжатия в C[0, 1] и L2[0, 1]
+alpha_C = abs(lambda_0) / 2.0
+alpha_L2 = abs(lambda_0) * math.sqrt(8.0 / 45.0)
+
+# При x_0(t) = 0 имеем x_1(t) = t
+# ||x_1 - x_0||_C = max_{t in [0,1]} |t| = 1
+# ||x_1 - x_0||_L2 = (\int_0^1 t^2 dt)^(1/2) = 1 / sqrt(3)
+norm_diff_C = 1.0
+norm_diff_L2 = 1.0 / math.sqrt(3.0)
+
+def apriori(norm_diff, eps, alpha):
+    return math.floor(math.log(eps * (1.0 - alpha) / norm_diff, alpha)) + 1
+
+n_apr_C = apriori(norm_diff_C, epsilon, alpha_C)
+n_apr_L2 = apriori(norm_diff_L2, epsilon, alpha_L2)
+
+print("=== Априорные оценки ===")
+print(f"Пространство C[0, 1]: alpha = {alpha_C:.6f}, apriori number of iterations = {n_apr_C}")
+print(f"Пространство L2[0, 1]: alpha = {alpha_L2:.6f}, apriori number of iterations = {n_apr_L2}\n")
+
+# Вычисление интеграла \int_0^1 K(t_i, s) * x_{n-1}(s) ds по формуле Симпсона с шагом 0.05
+def simpson(t_val, x_prev):
+    f_vals = grid * (t_val**2 - 1.0) * x_prev
+    result = f_vals[0] + f_vals[m]
+    for i in range(1, m):
+        if i % 2 == 1:
+            result += 4.0 * f_vals[i]
+        else:
+            result += 2.0 * f_vals[i]
+    return result * (step / 3.0)
+
+def aposteriori(x_curr, x_prev, alpha):
+    return (alpha / (1.0 - alpha)) * np.linalg.norm(x_curr - x_prev, np.inf)
+
+# Итерационный процесс
+iterations = 0
+x_prev = np.zeros(m + 1)
+x_curr = np.zeros(m + 1)
+
+while True:
+    iterations += 1
+    for j in range(len(grid)):
+        x_curr[j] = lambda_0 * simpson(grid[j], x_prev) + grid[j]
+    post_error = aposteriori(x_curr, x_prev, alpha_C)
+    if post_error <= epsilon:
+        break
+    x_prev = np.copy(x_curr)
+
+# Точное аналитическое решение: x(t) = 4*lambda / (3*(lambda + 4)) * (t^2 - 1) + t
+def x_actual(t):
+    return (4.0 * lambda_0 / (3.0 * (lambda_0 + 4.0))) * (t**2 - 1.0) + t
+
+print(f"iterations = {iterations}")
+print(f"aposteriori error = {post_error:.8f}\n")
+print("t\t\tx[approximate]\t\tx[actual]\t\t|diff|")
+for i in range(len(grid)):
+    t_val = grid[i]
+    approx_val = x_curr[i]
+    act_val = x_actual(t_val)
+    diff_val = abs(approx_val - act_val)
+    print(f"{t_val:.2f}\t\t{approx_val:.8f}\t\t{act_val:.8f}\t\t{diff_val:.2e}")
+
+# Построение графика точного и приближенного решений
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.set_title("График точного и приближенного решений (Вариант 22)", fontsize=14)
+ax.set_xlabel("t", fontsize=12)
+ax.set_ylabel("x(t)", fontsize=12)
+ax.grid(which="major", linewidth=1.0)
+ax.grid(which="minor", linestyle="--", color="gray", linewidth=0.5)
+
+ax.plot(grid, x_curr, "ro--", linewidth=1.5, markersize=5, label="Приближенное решение (Симпсон)")
+ax.plot(grid, x_actual(grid), "b-", linewidth=2.0, label="Точное аналитическое решение")
+ax.legend(fontsize=11)
+
+plt.tight_layout()
+plt.savefig("pic_4.png", dpi=150)
+plt.show()
+\end{lstlisting}
+
+\noindent\textbf{Результат вывода программы (без таблицы):}
+\begin{verbatim}
+=== Априорные оценки ===
+Пространство C[0, 1]: alpha = 0.250000, apriori number of iterations = 6
+Пространство L2[0, 1]: alpha = 0.210819, apriori number of iterations = 5
+
+iterations = 4
+aposteriori error = 0.00086806
+\end{verbatim}
+
+Апостериорная погрешность $\frac{\alpha}{1-\alpha}\|x_n - x_{n-1}\|_C$ по итерациям: $0.3333$, $0.0556$, $0.00694$, $8.68 \times 10^{-4}$. Итерации прекращаются на $n = 4$, так как $8.68 \times 10^{-4} \le 10^{-3}$.
+
+\noindent\textbf{Значения приближенного и точного решений в узлах сетки:}
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+\textbf{Узел $t_i$} & \textbf{Приближенное $x_4(t_i)$} & \textbf{Точное $x^*(t_i)$} & \textbf{Погрешность $|x_4 - x^*|$} \\
+\midrule
+0.00 & $-0.1484375$ & $-0.1481481$ & $2.89\times10^{-4}$ \\
+0.05 & $-0.0980664$ & $-0.0977778$ & $2.89\times10^{-4}$ \\
+0.10 & $-0.0469531$ & $-0.0466667$ & $2.86\times10^{-4}$ \\
+0.15 & $0.0049023$ & $0.0051852$ & $2.83\times10^{-4}$ \\
+0.20 & $0.0575000$ & $0.0577778$ & $2.78\times10^{-4}$ \\
+0.25 & $0.1108398$ & $0.1111111$ & $2.71\times10^{-4}$ \\
+0.30 & $0.1649219$ & $0.1651852$ & $2.63\times10^{-4}$ \\
+0.35 & $0.2197461$ & $0.2200000$ & $2.54\times10^{-4}$ \\
+0.40 & $0.2753125$ & $0.2755556$ & $2.43\times10^{-4}$ \\
+0.45 & $0.3316211$ & $0.3318519$ & $2.31\times10^{-4}$ \\
+0.50 & $0.3886719$ & $0.3888889$ & $2.17\times10^{-4}$ \\
+0.55 & $0.4464648$ & $0.4466667$ & $2.02\times10^{-4}$ \\
+0.60 & $0.5050000$ & $0.5051852$ & $1.85\times10^{-4}$ \\
+0.65 & $0.5642773$ & $0.5644444$ & $1.67\times10^{-4}$ \\
+0.70 & $0.6242969$ & $0.6244444$ & $1.48\times10^{-4}$ \\
+0.75 & $0.6850586$ & $0.6851852$ & $1.27\times10^{-4}$ \\
+0.80 & $0.7465625$ & $0.7466667$ & $1.04\times10^{-4}$ \\
+0.85 & $0.8088086$ & $0.8088889$ & $8.03\times10^{-5}$ \\
+0.90 & $0.8717969$ & $0.8718519$ & $5.50\times10^{-5}$ \\
+0.95 & $0.9355273$ & $0.9355556$ & $2.82\times10^{-5}$ \\
+1.00 & $1.0000000$ & $1.0000000$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pic_4.png}
+    \caption{График точного и приближенного решений}
+\end{figure}
+
+В пространстве $L_2[0, 1]$ итерационный процесс и его результаты те же самые, меняется только коэффициент сжатия и, как следствие, априорная оценка числа итераций ($n_{apr} = 5$ вместо $6$). Поэтому таблицу и график можно перенести из $C[0, 1]$ в $L_2[0, 1]$.
+
+\noindent\textbf{Выводы по Задаче 3:}
+\begin{itemize}
+    \item Принцип сжимающих отображений для заданного интегрального уравнения применим при $|\lambda| < 2$ в пространстве $C[0, 1]$ и при $|\lambda| < \frac{3\sqrt{10}}{4} \approx 2.3717$ в пространстве $L_2[0, 1]$.
+    \item При выбранном значении $\lambda_0 = 0.5$ и начальном приближении $x_0(t) = 0$ априорная оценка числа итераций составила $n_{apr} = 6$ в $C[0, 1]$ и $n_{apr} = 5$ в $L_2[0, 1]$.
+    \item Итерационный процесс сошелся за $4$ итерации, апостериорная погрешность равна $8.68 \times 10^{-4} < 10^{-3}$. Максимальное отклонение от точного решения в узлах сетки $\max_{t_i} |x_4(t_i) - x^*(t_i)| \approx 2.89 \times 10^{-4} < 10^{-3}$.
+\end{itemize}
+
+\end{document}

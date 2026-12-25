@@ -1,0 +1,13 @@
+{
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/Exam_answers.aux": true,
+        "**/Exam_answers.log": true,
+        "**/Exam_answers.gz": true,
+        "**/Exam_answers.out": true
+    }
+}
