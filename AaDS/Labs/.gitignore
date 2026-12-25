@@ -1,0 +1,111 @@
+############################
+# Visual Studio solution/user files
+############################
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+.idea/
+############################
+# Build directories (all projects)
+############################
+# Common VS config names
+Debug/
+Release/
+x64/
+x86/
+ARM/
+ARM64/
+
+# MSBuild / intermediate
+[Bb]in/
+[Oo]bj/
+ipch/
+[Ll]og/
+
+# CMake-style build dirs if you use them
+build/
+build-*/
+[Cc]Make[Bb]uild*/
+
+############################
+# Compiled binary / object files
+############################
+*.obj
+*.o
+*.lo
+*.la
+*.al
+*.libs
+*.dll
+*.so
+*.so.*
+*.dylib
+*.exe
+*.out
+*.app
+*.lib
+*.a
+*.exp
+
+############################
+# Debug / profiling
+############################
+*.pdb
+*.idb
+*.ilk
+*.bsc
+*.sbr
+*.pch
+
+############################
+# Test / coverage output
+############################
+TestResults/
+*.coverage
+*.coveragexml
+
+############################
+# NuGet / package managers (in case some projects use them)
+############################
+packages/
+*.nupkg
+project.lock.json
+*.nuget.props
+*.nuget.targets
+
+############################
+# Logs / temp / backups
+############################
+*.log
+*.tlog
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+~$*
+*.swp
+*~
+
+############################
+# OS-specific junk
+############################
+# Windows
+[Dd]esktop.ini
+Thumbs.db
+ehthumbs.db
+$RECYCLE.BIN/
+# macOS (if you ever touch repo from mac)
+.DS_Store
+.AppleDouble
+.LSOverride
+
+############################
+# Files you DO keep (for clarity)
+############################
+# These are NOT ignored: kept as part of repo
+# - C/C++: *.c, *.cc, *.cpp, *.cxx, *.h, *.hh, *.hpp, *.hxx, *.inl
+# - VS:   *.sln, *.vcxproj, *.vcxproj.filters, *.vcxproj.user (if you want)
+# - CMake: CMakeLists.txt, *.cmake

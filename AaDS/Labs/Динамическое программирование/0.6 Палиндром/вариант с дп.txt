@@ -1,0 +1,94 @@
+#include <fstream>
+#include <iostream>
+#include <string>
+#include <vector>
+#include <algorithm>
+using namespace std;
+void split(const string& line, pair<string, string>& container, bool& even) {
+	int length = line.length();
+	int mid = length / 2;
+	string left = line.substr(0, mid);
+	string right;
+	if (length % 2 == 0) {
+		right = line.substr(mid, mid); 
+		even = true;
+	}
+	else {
+		right = line.substr(mid + 1, mid);
+		even = false;
+	}
+	container = make_pair(left, right);
+}
+
+int findRemovals(string& left, string& right, int i, int j, vector<vector<int>>& dp) {
+	if (i == left.length() || j == right.length()) return 0;
+	if (dp[i][j] != -1) return dp[i][j];
+
+	if (left[i] == right[j]) {
+		return dp[i][j] = findRemovals(left, right, i + 1, j + 1, dp);
+	}
+	else {
+		return dp[i][j] = 1 + min(findRemovals(left, right, i + 1, j, dp), findRemovals(left, right, i, j + 1, dp));
+	}
+}
+
+void backtrack(string& left, string& right, vector<vector<int>>& dp, pair<string, string>& container) {
+	int i = 0, j = 0;
+	string result_left = "", result_right = "";
+	while (i < left.length() && j < right.length()) {
+		if (left[i] == right[j]) {
+			result_left += left[i];
+			result_right += right[j];
+			i++;
+			j++;
+		}
+		else if (dp[i][j] == 1 + dp[i + 1][j]) {
+			i++;
+		}
+		else {
+			j++;
+		}
+	}
+	reverse(result_right.begin(), result_right.end());
+	container = make_pair(result_left, result_right);
+	
+}
+string formPalindrome(string& left, string& right, bool& even, char middle) {
+	string result = left;
+	if (!even) result += middle;
+	result += right;
+	return result;
+}
+
+string palindrome(string& line) {
+	if (line.length() < 2) {
+		return line;
+	}
+	pair<string, string> lr;
+	bool even = 0;
+	split(line, lr, even);
+	string* left = &lr.first;
+	string* right = &lr.second;
+
+	reverse(right->begin(), right->end());
+	auto i = left->begin(), j = right->begin();
+
+	vector<vector<int>> dp(left->length() + 1, vector<int>(right->length() + 1, -1));
+	int removals = findRemovals(*left, *right, 0, 0, dp);
+	backtrack(*left, *right, dp, lr);
+	string result = formPalindrome(lr.first, lr.second, even, line[line.length() / 2]);
+	return result;
+
+}
+int main() {
+	string line;
+	ifstream fin("input.txt");
+	if (!fin.is_open()) { cerr << "Error opening input.txt"; return 1; }
+	fin >> line;
+	string answer = palindrome(line);
+	ofstream fout("output.txt");
+	if (!fout.is_open()) { cerr << "Error opening output.txt"; return 1; }
+	fout << answer.length() << '\n' << answer;
+
+	return 0;
+}
