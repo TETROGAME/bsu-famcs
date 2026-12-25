@@ -60,52 +60,55 @@ def main():
     # решение системы (и прогоночные коэффициенты)
     x, alpha, beta, xi, eta = counter_sweep(A, b)
 
-    # обратная матрица: n запусков для столбцов E
-    A_inv = [[0.0] * n for _ in range(n)]
-    for j in range(n):
-        e = [1.0 if i == j else 0.0 for i in range(n)]
-        col = counter_sweep(A, e)[0]
-        for i in range(n):
-            A_inv[i][j] = col[i]
+    # # обратная матрица: n запусков для столбцов E
+    # A_inv = [[0.0] * n for _ in range(n)]
+    # for j in range(n):
+    #     e = [1.0 if i == j else 0.0 for i in range(n)]
+    #     col = counter_sweep(A, e)[0]
+    #     for i in range(n):
+    #         A_inv[i][j] = col[i]
 
-    # определитель
-    det_A = determinant(A)
+    # # определитель
+    # det_A = determinant(A)
 
-    # невязки
+    # невязка решения
     r = [sum(A[i][j] * x[j] for j in range(n)) - b[i] for i in range(n)]
-    R = [
-        [
-            sum(A[i][k] * A_inv[k][j] for k in range(n)) - (1.0 if i == j else 0.0)
-            for j in range(n)
-        ]
-        for i in range(n)
-    ]
+    # R = [
+    #     [
+    #         sum(A[i][k] * A_inv[k][j] for k in range(n)) - (1.0 if i == j else 0.0)
+    #         for j in range(n)
+    #     ]
+    #     for i in range(n)
+    # ]
 
-    # нормы и число обусловленности (кубическая норма)
-    norm_A = max(sum(map(abs, row)) for row in A)
-    norm_A_inv = max(sum(map(abs, row)) for row in A_inv)
+    # норма невязки (кубическая норма)
+    # norm_A = max(sum(map(abs, row)) for row in A)
+    # norm_A_inv = max(sum(map(abs, row)) for row in A_inv)
     norm_r = max(map(abs, r))
-    norm_R = max(sum(map(abs, row)) for row in R)
-    nu = norm_A * norm_A_inv
+    # norm_R = max(sum(map(abs, row)) for row in R)
+    # nu = norm_A * norm_A_inv
 
-    print_tables(
-        A,
-        b,
-        x,
-        alpha,
-        beta,
-        xi,
-        eta,
-        A_inv,
-        det_A,
-        r,
-        R,
-        norm_A,
-        norm_A_inv,
-        norm_r,
-        norm_R,
-        nu,
-    )
+    print_tables(A, b, x, alpha, beta, xi, eta, r, norm_r)
+
+    # прежний вызов (с обратной матрицей, определителем, R и обусловленностью)
+    # print_tables(
+    #     A,
+    #     b,
+    #     x,
+    #     alpha,
+    #     beta,
+    #     xi,
+    #     eta,
+    #     A_inv,
+    #     det_A,
+    #     r,
+    #     R,
+    #     norm_A,
+    #     norm_A_inv,
+    #     norm_r,
+    #     norm_R,
+    #     nu,
+    # )
 
 
 def grid(df, fmt="{:.4f}", index=True):
@@ -150,24 +153,10 @@ def show(title, df, fmt, index=True):
     grid(df, fmt, index)
 
 
-def print_tables(
-    A,
-    b,
-    x,
-    alpha,
-    beta,
-    xi,
-    eta,
-    A_inv,
-    det_A,
-    r,
-    R,
-    norm_A,
-    norm_A_inv,
-    norm_r,
-    norm_R,
-    nu,
-):
+def print_tables(A, b, x, alpha, beta, xi, eta, r, norm_r):
+    # прежняя сигнатура:
+    # def print_tables(A, b, x, alpha, beta, xi, eta, A_inv, det_A, r, R,
+    #                  norm_A, norm_A_inv, norm_r, norm_R, nu):
     n = len(b)
     m = min(n // 2, n - 2)
     idx = list(range(1, n + 1))
@@ -220,31 +209,40 @@ def print_tables(
         "4. Решение и вектор невязки", solution, {"x": "{:.6f}", "r = Ax - b": "{:.2e}"}
     )
 
-    show(
-        "5. Обратная матрица A^(-1)",
-        pd.DataFrame(A_inv, index=idx, columns=idx),
-        "{:.4f}",
-    )
-    show(
-        "6. Невязка обратной матрицы R = A*A^(-1) - E",
-        pd.DataFrame(R, index=idx, columns=idx),
-        "{:.4e}",
-    )
+    # show(
+    #     "5. Обратная матрица A^(-1)",
+    #     pd.DataFrame(A_inv, index=idx, columns=idx),
+    #     "{:.4f}",
+    # )
+    # show(
+    #     "6. Невязка обратной матрицы R = A*A^(-1) - E",
+    #     pd.DataFrame(R, index=idx, columns=idx),
+    #     "{:.4e}",
+    # )
 
     summary = pd.DataFrame(
         {
-            "Величина": ["det A", "||A||", "||A^(-1)||", "nu(A)", "||r||", "||R||"],
-            "Значение": [
-                f"{det_A:.6f}",
-                f"{norm_A:.6f}",
-                f"{norm_A_inv:.6f}",
-                f"{nu:.6f}",
-                f"{norm_r:.2e}",
-                f"{norm_R:.2e}",
-            ],
+            "Величина": ["||r||"],
+            "Значение": [f"{norm_r:.2e}"],
         }
     )
-    show("7. Итоговые характеристики (кубическая норма)", summary, "{}", index=False)
+    show("5. Норма невязки решения (кубическая норма)", summary, "{}", index=False)
+
+    # прежняя итоговая таблица:
+    # summary = pd.DataFrame(
+    #     {
+    #         "Величина": ["det A", "||A||", "||A^(-1)||", "nu(A)", "||r||", "||R||"],
+    #         "Значение": [
+    #             f"{det_A:.6f}",
+    #             f"{norm_A:.6f}",
+    #             f"{norm_A_inv:.6f}",
+    #             f"{nu:.6f}",
+    #             f"{norm_r:.2e}",
+    #             f"{norm_R:.2e}",
+    #         ],
+    #     }
+    # )
+    # show("7. Итоговые характеристики (кубическая норма)", summary, "{}", index=False)
 
 
 if __name__ == "__main__":
