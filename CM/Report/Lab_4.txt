@@ -1,0 +1,140 @@
+In[2]:= (* ===Задание 1===*)
+list1={1,2,3,4,5}
+Out[2]= {1,2,3,4,5}
+In[3]:= {1,2,3,4,5}
+Out[3]= {1,2,3,4,5}
+In[4]:= (* ===Задание 2===*)
+list2=Range[4, 15, 2]
+Out[4]= {4,6,8,10,12,14}
+(* ===Задание 3===*)
+(*1. Исходный список*)
+list3={1,2,3,4,5};
+(*2. Добавление "a" перед первым элементом*)
+list3=Prepend[list3,"a"];
+(*3. Добавление 25 в конец списка*)
+list3=Append[list3,25];
+(*4. Вывод первых двух элементов*)
+Take[list3,2]
+
+(*5. Удаление элементов на нечетных номерах (позиции 1,3,5,7)*)
+list3=list3[[2;;-1;;2]];
+
+(*6. Возведение в квадрат элементов на четных номерах текущего списка*)
+list3=Table[If[EvenQ[i],list3[[i]]^2,list3[[i]]],{i,Length[list3]}];
+
+(*7. Вывод второго и четвертого элементов списка*)
+If[Length[list3]>=4,list3[[{2,4}]],{list3[],"Элемент 4 отсутствует"}]
+Out[2]= {}
+Out[5]= {a,1}
+Out[8]= {{1,9,5}[],Элемент 4 отсутствует}
+In[12]:= (* ===Задание 4===*)
+m={{1,2,3},{4,5,6},{7,8,10}};
+MatrixForm[m]
+
+(*Определитель*)
+Det[m]
+
+(*Собственные значения*)
+Eigenvalues[m]
+
+(*Собственные векторы*)
+Eigenvectors[m]
+
+(*Транспонированная матрица*)
+MatrixForm[Transpose[m]]
+Out[13]//MatrixForm= (1	2	3
+4	5	6
+7	8	10
+
+)
+Out[14]= -3
+Out[15]= {(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	16.7\[Ellipsis],(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	-0.906\[Ellipsis],(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	0.198\[Ellipsis]}
+Out[16]= {{(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	0.268\[Ellipsis],(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	0.604\[Ellipsis],1},{(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	-1.76\[Ellipsis],(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	0.174\[Ellipsis],1},{(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	0.580\[Ellipsis],(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	-1.73\[Ellipsis],1}}
+Out[17]//MatrixForm= (1	4	7
+2	5	8
+3	6	10
+
+)
+In[18]:= (* ===Задание 5===*)
+mA={{1,2,3},{0,1,4},{5,6,0}};
+mB={{2,0,-1},{1,3,2},{0,-2,1}};
+
+(*Сложение матриц*)
+mSum=mA+mB;
+MatrixForm[mSum]
+
+(*Транспонирование матриц*)
+MatrixForm[Transpose[mA]]
+MatrixForm[Transpose[mB]]
+MatrixForm[Transpose[mSum]]
+
+(*Обратные матрицы*)
+MatrixForm[Inverse[mA]]
+MatrixForm[Inverse[mB]]
+
+(*Перемножение матриц*)
+mProd=mA.mB;
+MatrixForm[mProd]
+Out[21]//MatrixForm= (3	2	2
+1	4	6
+5	4	1
+
+)
+Out[22]//MatrixForm= (1	0	5
+2	1	6
+3	4	0
+
+)
+Out[23]//MatrixForm= (2	1	0
+0	3	-2
+-1	2	1
+
+)
+Out[24]//MatrixForm= (3	1	5
+2	4	4
+2	6	1
+
+)
+Out[25]//MatrixForm= (-24	18	5
+20	-15	-4
+-5	4	1
+
+)
+Out[26]//MatrixForm= (7/16	1/8	3/16
+-(1/16)	1/8	-(5/16)
+-(1/8)	1/4	3/8
+
+)
+Out[28]//MatrixForm= (4	0	6
+1	-5	6
+16	18	7
+
+)
+(* ===Задание 6===*)
+(*1. Отобразить текущую рабочую директорию*)
+Directory[]
+
+(*2. Создать новую рабочую директорию и назначить её текущей*)
+newDir=FileNameJoin[{NotebookDirectory[],"Pictures"}];
+If[!FileExistsQ[newDir],CreateDirectory[newDir]];
+SetDirectory[newDir];
+
+(*Отобразить обновленную рабочую директорию*)
+Directory[]
+
+(*3. Загрузить,экспортировать,импортировать и отобразить картинку*)
+img=ExampleData[{"TestImage","Mandrill"}]
+Export["my_image.png",img]
+importedImg=Import["my_image.png"]
+Out[53]= /home/tetrogame/Uni/Computer_Mathematics/Lab_4/Pictures
+Out[57]= /home/tetrogame/Uni/Computer_Mathematics/Lab_4/Pictures
+Out[58]= 
+Out[59]= my_image.png
+Out[60]= 
+In[22]:= list3 = {1, 2, 3, 4, 5};
+Drop[list3,{1, Length[list3], Length[list3] - 1}]
+Out[23]= {2,3,4}
+In[27]:= newDir=FileNameJoin[{NotebookDirectory[],"Test"}];
+SetDirectory[newDir];
+Export["test.txt", {1, 2, 3}]
+Out[29]= test.txt

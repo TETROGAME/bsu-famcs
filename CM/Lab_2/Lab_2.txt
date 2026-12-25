@@ -1,0 +1,119 @@
+Лабораторная работа
+1) Условие: Построить график функции на отрезке от 0 до 1: 1 - 2(1 - 2(1 - 2(1 - 2x^2)^2)^2)^2
+In[1]:=
+f[x_] := 1 - 2 x^2; Plot[f[f[f[f[x]]]], {x, 0, 1}]
+Out[1]= 
+2) Условие: Построить график поверхности z = sin(x / (y + Pi/10))
+In[2]:=
+Plot3D[Sin[x / (y + Pi/10)], {x, 0, 2 Pi}, {y, 0, Pi/2}, PlotPoints -> 40, AxesLabel -> {"X", "Y", "Z"}]
+Out[2]= 
+3) Условие: Решить уравнения относительно переменной x
+Пример 1
+In[3]:=
+Solve[Log[x + Sqrt[x^2 + a]] == b, x]
+During evaluation of In[3]:= Solve::nongen: There may be values of the parameters for which some or all solutions are not valid.
+Out[3]= {{x->1/2 E^-b (-a+E^(2 b))}}
+Пример 2
+In[4]:=
+Solve[Log[Sqrt[x]] == Sqrt[Log[x]], x]
+During evaluation of In[4]:= Solve::ifun: Inverse functions are being used by Solve, so some solutions may not be found; use Reduce for complete solution information.
+Out[4]= {{x->1},{x->E^4}}
+Пример 3
+In[5]:=
+Solve[x^4 - 5 x^2 - 3 == 0, x]
+Out[5]= {{x->-I Sqrt[1/2 (-5+Sqrt[37])]},{x->I Sqrt[1/2 (-5+Sqrt[37])]},{x->-Sqrt[1/2 (5+Sqrt[37])]},{x->Sqrt[1/2 (5+Sqrt[37])]}}
+Пример 4
+In[6]:=
+Solve[x^3 - 3 x - 1 == 0, x]
+Out[6]= {{x->(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	-1.53\[Ellipsis]},{x->(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	-0.347\[Ellipsis]},{x->(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	1.88\[Ellipsis]}}
+Пример 5
+In[7]:=
+Solve[Cos[x] == Tan[x], x]
+Out[7]= {{x->\[Pi]-ArcTan[Sqrt[1/2 (-1+Sqrt[5])]]+2 \[Pi] Subscript[\[ConstantC], 1] if Subscript[\[ConstantC], 1]\[Element]\[DoubleStruckCapitalZ]},{x->ArcTan[Sqrt[1/2 (-1+Sqrt[5])]]+2 \[Pi] Subscript[\[ConstantC], 1] if Subscript[\[ConstantC], 1]\[Element]\[DoubleStruckCapitalZ]},{x->ArcTan[-I Sqrt[1/2 (1+Sqrt[5])],1/2 (-1-Sqrt[5])]+2 \[Pi] Subscript[\[ConstantC], 1] if Subscript[\[ConstantC], 1]\[Element]\[DoubleStruckCapitalZ]},{x->ArcTan[I Sqrt[1/2 (1+Sqrt[5])],1/2 (-1-Sqrt[5])]+2 \[Pi] Subscript[\[ConstantC], 1] if Subscript[\[ConstantC], 1]\[Element]\[DoubleStruckCapitalZ]}}
+Пример 6
+In[8]:=
+Solve[a x^4 + b x^3 + 1 == 0, x]
+Out[8]= {{x->-(b/(4 a))+1/2 \[Sqrt](b^2/(4 a^2)+(4 (2/3)^(1/3))/(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)+(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)/(2^(1/3) 3^(2/3) a))-1/2 \[Sqrt](b^2/(2 a^2)-(4 (2/3)^(1/3))/(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)-(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)/(2^(1/3) 3^(2/3) a)-b^3/(4 a^3 \[Sqrt](b^2/(4 a^2)+(4 (2/3)^(1/3))/(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)+(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)/(2^(1/3) 3^(2/3) a))))},{x->-(b/(4 a))+1/2 \[Sqrt](b^2/(4 a^2)+(4 (2/3)^(1/3))/(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)+(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)/(2^(1/3) 3^(2/3) a))+1/2 \[Sqrt](b^2/(2 a^2)-(4 (2/3)^(1/3))/(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)-(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)/(2^(1/3) 3^(2/3) a)-b^3/(4 a^3 \[Sqrt](b^2/(4 a^2)+(4 (2/3)^(1/3))/(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)+(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)/(2^(1/3) 3^(2/3) a))))},{x->-(b/(4 a))-1/2 \[Sqrt](b^2/(4 a^2)+(4 (2/3)^(1/3))/(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)+(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)/(2^(1/3) 3^(2/3) a))-1/2 \[Sqrt](b^2/(2 a^2)-(4 (2/3)^(1/3))/(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)-(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)/(2^(1/3) 3^(2/3) a)+b^3/(4 a^3 \[Sqrt](b^2/(4 a^2)+(4 (2/3)^(1/3))/(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)+(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)/(2^(1/3) 3^(2/3) a))))},{x->-(b/(4 a))-1/2 \[Sqrt](b^2/(4 a^2)+(4 (2/3)^(1/3))/(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)+(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)/(2^(1/3) 3^(2/3) a))+1/2 \[Sqrt](b^2/(2 a^2)-(4 (2/3)^(1/3))/(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)-(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)/(2^(1/3) 3^(2/3) a)+b^3/(4 a^3 \[Sqrt](b^2/(4 a^2)+(4 (2/3)^(1/3))/(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)+(9 b^2+Sqrt[3] Sqrt[-256 a^3+27 b^4])^(1/3)/(2^(1/3) 3^(2/3) a))))}}
+4.1) Первое условие: Найти численное решение уравнения
+Пример 1
+In[9]:=
+NSolve[x^7 + 7 x == 7, x, Reals]
+Out[9]= {{x->0.920191}}
+Пример 2
+In[10]:=
+FindRoot[Cos[x] == x, {x, 0.5}]
+Out[10]= {x->0.739085}
+4.2) Второе условие: Начальное приближение для корня определить графически
+Пример 1: e^x = x^2
+In[11]:=
+Plot[{Exp[x], x^2}, {x, -2, 2}]
+Out[11]= 
+In[12]:=
+FindRoot[Exp[x] == x^2, {x, -0.7}]
+Out[12]= {x->-0.703467}
+Пример 2: Sinh[x] = 1 + 1/x
+In[13]:=
+Plot[{Sinh[x], 1 + 1/x}, {x, -3, 3}]
+Out[13]= 
+In[14]:=
+FindRoot[Sinh[x] == 1 + 1/x, {x, 1.2}]
+Out[14]= {x->1.32752}
+4.3) Третье условие: Для определения комплексных корней воспользуйтесь графиками функций, заданных в неявном виде
+Пример 1: sin(x) = 1 - x/2
+In[15]:=
+ContourPlot[{Re[Sin[u + I v]] == Re[1 - (u + I v)/2], Im[Sin[u + I v]] == Im[1 - (u + I v)/2]}, {u, -5, 5}, {v, -5, 5}]
+Out[15]= 
+Пример 2: e^x = x + 1
+In[16]:=
+ContourPlot[{Re[Exp[u + I v]] == Re[(u + I v) + 1], Im[Exp[u + I v]] == Im[(u + I v) + 1]}, {u, -5, 5}, {v, -5, 5}]
+Out[16]= 
+5) Условие: Решить систему
+Пример 1: результат проверить подстановкой
+In[17]:=
+sol51 = Solve[{x + y == 5, x - y == 1}, {x, y}];
+{x + y == 5, x - y == 1} /. sol51
+Out[18]= {{True,True}}
+Пример 2
+In[19]:=
+Solve[{Sqrt[x + y] == x - y, x^2 + y^2 == 1}, {x, y}]
+Out[19]= {{x->1,y->0},{x->1/2 (-2+I Sqrt[2]),y->1/2 (-2-I Sqrt[2])}}
+Пример 3
+In[20]:=
+Solve[{Sin[x + y] == Cos[x - y], Tan[x - y] == Cos[y]}, {x, y}]
+Out[20]= {{x->-((3 \[Pi])/4)+2 \[Pi] Subscript[\[ConstantC], 1] if Subscript[\[ConstantC], 1]\[Element]\[DoubleStruckCapitalZ],y->-2 \[Pi] Subscript[\[ConstantC], 2] if Subscript[\[ConstantC], 2]\[Element]\[DoubleStruckCapitalZ]},{x->-((3 \[Pi])/4)+2 \[Pi] Subscript[\[ConstantC], 1] if Subscript[\[ConstantC], 1]\[Element]\[DoubleStruckCapitalZ],y->-\[Pi]-ArcTan[0.918\[Ellipsis]/(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	-0.397\[Ellipsis]]-2 \[Pi] Subscript[\[ConstantC], 2] if Subscript[\[ConstantC], 2]\[Element]\[DoubleStruckCapitalZ]},{x->-((3 \[Pi])/4)+2 \[Pi] Subscript[\[ConstantC], 1] if Subscript[\[ConstantC], 1]\[Element]\[DoubleStruckCapitalZ],y->\[Pi]-ArcTan[-1.46\[Ellipsis]+0.224\[Ellipsis] I/(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	-0.302\[Ellipsis]-1.08\[Ellipsis] I]-2 \[Pi] Subscript[\[ConstantC], 2] if Subscript[\[ConstantC], 2]\[Element]\[DoubleStruckCapitalZ]},{x->-((3 \[Pi])/4)+2 \[Pi] Subscript[\[ConstantC], 1] if Subscript[\[ConstantC], 1]\[Element]\[DoubleStruckCapitalZ],y->\[Pi]-ArcTan[-1.46\[Ellipsis]-0.224\[Ellipsis] I/(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	-0.302\[Ellipsis]+1.08\[Ellipsis] I]-2 \[Pi] Subscript[\[ConstantC], 2] if Subscript[\[ConstantC], 2]\[Element]\[DoubleStruckCapitalZ]},{x->\[Pi]/4+2 \[Pi] Subscript[\[ConstantC], 1] if Subscript[\[ConstantC], 1]\[Element]\[DoubleStruckCapitalZ],y->-2 \[Pi] Subscript[\[ConstantC], 2] if Subscript[\[ConstantC], 2]\[Element]\[DoubleStruckCapitalZ]},{x->\[Pi]/4+2 \[Pi] Subscript[\[ConstantC], 1] if Subscript[\[ConstantC], 1]\[Element]\[DoubleStruckCapitalZ],y->-\[Pi]-ArcTan[0.918\[Ellipsis]/(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	-0.397\[Ellipsis]]-2 \[Pi] Subscript[\[ConstantC], 2] if Subscript[\[ConstantC], 2]\[Element]\[DoubleStruckCapitalZ]},{x->\[Pi]/4+2 \[Pi] Subscript[\[ConstantC], 1] if Subscript[\[ConstantC], 1]\[Element]\[DoubleStruckCapitalZ],y->\[Pi]-ArcTan[-1.46\[Ellipsis]+0.224\[Ellipsis] I/(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	-0.302\[Ellipsis]-1.08\[Ellipsis] I]-2 \[Pi] Subscript[\[ConstantC], 2] if Subscript[\[ConstantC], 2]\[Element]\[DoubleStruckCapitalZ]},{x->\[Pi]/4+2 \[Pi] Subscript[\[ConstantC], 1] if Subscript[\[ConstantC], 1]\[Element]\[DoubleStruckCapitalZ],y->\[Pi]-ArcTan[-1.46\[Ellipsis]-0.224\[Ellipsis] I/(\[InvisiblePrefixScriptBase]^3)\[NegativeVeryThinSpace]	-0.302\[Ellipsis]+1.08\[Ellipsis] I]-2 \[Pi] Subscript[\[ConstantC], 2] if Subscript[\[ConstantC], 2]\[Element]\[DoubleStruckCapitalZ]},{x->-\[Pi]-ArcTan[Sqrt[6/(3-2 Sqrt[2])] (-2 Sqrt[1/3 (3-2 Sqrt[2])]-Sqrt[3/2 (3-2 Sqrt[2])])]+2 \[Pi] Subscript[\[ConstantC], 1] if Subscript[\[ConstantC], 1]\[Element]\[DoubleStruckCapitalZ],y->\[Pi]/4-2 \[Pi] Subscript[\[ConstantC], 2] if Subscript[\[ConstantC], 2]\[Element]\[DoubleStruckCapitalZ]},{x->ArcTan[Sqrt[6/(3-2 Sqrt[2])] (2 Sqrt[1/3 (3-2 Sqrt[2])]+Sqrt[3/2 (3-2 Sqrt[2])])]+2 \[Pi] Subscript[\[ConstantC], 1] if Subscript[\[ConstantC], 1]\[Element]\[DoubleStruckCapitalZ],y->\[Pi]/4-2 \[Pi] Subscript[\[ConstantC], 2] if Subscript[\[ConstantC], 2]\[Element]\[DoubleStruckCapitalZ]},{x->-\[Pi]-ArcTan[Sqrt[6/(3+2 Sqrt[2])] (2 Sqrt[1/3 (3+2 Sqrt[2])]-Sqrt[3/2 (3+2 Sqrt[2])])]+2 \[Pi] Subscript[\[ConstantC], 1] if Subscript[\[ConstantC], 1]\[Element]\[DoubleStruckCapitalZ],y->-((3 \[Pi])/4)-2 \[Pi] Subscript[\[ConstantC], 2] if Subscript[\[ConstantC], 2]\[Element]\[DoubleStruckCapitalZ]},{x->ArcTan[Sqrt[6/(3+2 Sqrt[2])] (-2 Sqrt[1/3 (3+2 Sqrt[2])]+Sqrt[3/2 (3+2 Sqrt[2])])]+2 \[Pi] Subscript[\[ConstantC], 1] if Subscript[\[ConstantC], 1]\[Element]\[DoubleStruckCapitalZ],y->-((3 \[Pi])/4)-2 \[Pi] Subscript[\[ConstantC], 2] if Subscript[\[ConstantC], 2]\[Element]\[DoubleStruckCapitalZ]}}
+6) Условие: Найти численное решение системы (можно попытаться исключить переменные x, y)
+In[21]:=
+FindRoot[{x^2 + y^2 - z^2 == 1, x + y == z, Sinh[z] == x^2 + y^2}, {{x, -0.5}, {y, 1}, {z, 0.5}}]
+During evaluation of In[21]:= FindRoot::cvmit: Failed to converge to the requested accuracy or precision within 100 iterations.
+Out[21]= {x->-0.410303,y->1.00043,z->0.590123}
+7) Условие: Решить дифференциальное уравнение
+Пример 1
+In[22]:=
+DSolve[x^2 y''[x] + 5 x y'[x] + y[x] == 0, y[x], x]
+Out[22]= {{y[x]->x^(1/2 (-4-2 Sqrt[3])) Subscript[\[ConstantC], 1]+x^(1/2 (-4+2 Sqrt[3])) Subscript[\[ConstantC], 2]}}
+Пример 2
+In[23]:=
+DSolve[x^2 y''[x] + 3 x y'[x] + y[x] == Sin[2 x], y[x], x]
+Out[23]= {{y[x]->Subscript[\[ConstantC], 1]/x-CosIntegral[2 x]/(2 x)+(Subscript[\[ConstantC], 2] Log[x])/x}}
+Пример 3
+In[24]:=
+DSolve[{x^2 y''[x] + 5 x y'[x] + y[x] == x^(-2 + Sqrt[3]), y[1] == -1/12, y'[1] == (2 + Sqrt[3])/12}, y[x], x]
+Out[24]= {{y[x]->1/12 x^(-2+Sqrt[3]) (-1+2 Sqrt[3] Log[x])}}
+Пример 4: результат записать в естественной форме
+In[25]:=
+FullSimplify[DSolve[y''[x] + y[x]/Sin[x]^2 == 0, y[x], x]]
+Out[25]= {{y[x]->(Subscript[\[ConstantC], 1] LegendreP[-(1/2),(I Sqrt[3])/2,Cos[x]]+Subscript[\[ConstantC], 2] LegendreQ[-(1/2),(I Sqrt[3])/2,Cos[x]]) (-Sin[x]^2)^(1/4)}}
+8) Условие: Решить систему аналитически
+Пример 1
+In[26]:=
+DSolve[{x'[t] == t^2 + y[t], y'[t] == x[t]}, {x[t], y[t]}, t]
+Out[26]= {{x[t]->1/4 E^(-2 t) (-1+E^(2 t)) (-2-2 t-t^2-E^(2 t) (2-2 t+t^2))+1/4 E^(-2 t) (1+E^(2 t)) (-2-2 t-t^2+E^(2 t) (2-2 t+t^2))+1/2 E^-t (1+E^(2 t)) Subscript[\[ConstantC], 1]+1/2 E^-t (-1+E^(2 t)) Subscript[\[ConstantC], 2],y[t]->1/4 E^(-2 t) (1+E^(2 t)) (-2-2 t-t^2-E^(2 t) (2-2 t+t^2))+1/4 E^(-2 t) (-1+E^(2 t)) (-2-2 t-t^2+E^(2 t) (2-2 t+t^2))+1/2 E^-t (-1+E^(2 t)) Subscript[\[ConstantC], 1]+1/2 E^-t (1+E^(2 t)) Subscript[\[ConstantC], 2]}}
+Пример 2
+In[27]:=
+DSolve[{y''[t] == 4 x[t] - 5 y[t], x''[t] == 4 y[t] - 5 x[t], y[0] == 1, x[0] == 0, y'[0] == 0, x'[0] == 1}, {x[t], y[t]}, t]
+Out[27]= {{x[t]->1/6 (3 Cos[t]-3 Cos[3 t]+3 Sin[t]+Sin[3 t]),y[t]->1/6 (3 Cos[t]+3 Cos[3 t]+3 Sin[t]-Sin[3 t])}}
+9) Условие: Решить уравнение, построить график решения
+In[28]:=
+sol9 = NDSolve[{x''[t] == -Sin[x[t]], x[0] == 0, x'[0] == 1.999}, x, {t, 0, 50}];
+Plot[x[t] /. sol9, {t, 0, 50}]
+Out[29]= 

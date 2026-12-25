@@ -1,0 +1,78 @@
+1) Раскрыть скобки:
+In[1]:= Expand[(x-2)^4]
+Out[1]= 16-32 x+24 x^2-8 x^3+x^4
+In[29]:= Expand[(x+Cos[x]-Sin[x])^4]
+Out[29]= x^4+4 x^3 Cos[x]+6 x^2 Cos[x]^2+4 x Cos[x]^3+Cos[x]^4-4 x^3 Sin[x]-12 x^2 Cos[x] Sin[x]-12 x Cos[x]^2 Sin[x]-4 Cos[x]^3 Sin[x]+6 x^2 Sin[x]^2+12 x Cos[x] Sin[x]^2+6 Cos[x]^2 Sin[x]^2-4 x Sin[x]^3-4 Cos[x] Sin[x]^3+Sin[x]^4
+2) Раскрыть скобки, результат сгруппировать по a:
+In[30]:= Collect[Expand[((x+a)^2+y)^3], a]
+Out[30]= a^6+6 a^5 x+x^6+3 x^4 y+3 x^2 y^2+y^3+a^4 (15 x^2+3 y)+a^3 (20 x^3+12 x y)+a^2 (15 x^4+18 x^2 y+3 y^2)+a (6 x^5+12 x^3 y+6 x y^2)
+3) Разложить на множители:
+In[2]:= Factor[(x^2+2x+1)a^3+(3y x^3+6y x+3y)a^3+(3y^2x^3+6y^2x+3y^2)a+x^2y^3+2x y^3+y^3]
+Out[2]= a^3+2 a^3 x+a^3 x^2+3 a^3 y+6 a^3 x y+3 a^3 x^3 y+3 a y^2+6 a x y^2+3 a x^3 y^2+y^3+2 x y^3+x^2 y^3
+In[2]:= Simplify[TrigFactor[Cos[x]^4+Sin[x]^4-6Sin[x]^2Cos[x]^2]]
+Out[2]= Cos[4 x]
+4) Упростить выражение:
+In[3]:= Simplify[(Cos[y]^4 + 2Sin[y]Cos[y]^3+Sin[y]^4-2Cos[y]^2Sin[y]^2-2Cos[y]Sin[y]^3)/(Cos[y]^2-Sin[y]^2)-2Cos[y]Sin[y]]
+Out[3]= Cos[2 y]
+5) Найти предел:
+In[34]:= Limit[(1+x)^(1/x), x->0]
+Out[34]= E
+In[35]:= Limit[(1+1/x)^x, x->Infinity]
+Out[35]= E
+In[36]:= Limit[Exp[\[Alpha] Sin[x]], x->Infinity]
+Out[36]= E^(\[Alpha] Interval[{-1,1}])
+In[37]:= Limit[Sin[x]/x, x->0]
+Out[37]= 1
+In[38]:= Limit[(a^x - 1)/x, x->0]
+Out[38]= Log[a]
+In[39]:= Limit[1/x, x->-Infinity]
+Out[39]= 0
+6) Вычислить производную:
+In[40]:= D[Sin[x], x]
+Out[40]= Cos[x]
+In[4]:= D[Sin[x y], {x,2}, y]
+Out[4]= -x y^2 Cos[x y]-2 y Sin[x y]
+In[42]:= D[f[g[x]], x]
+Out[42]= (f^\[Prime])[g[x]] (g^\[Prime])[x]
+In[3]:= Simplify[D[Log[(x-3)/(x+3)], {x, 2}]]
+Out[3]= -((12 x)/(-9+x^2)^2)
+7) Найти интеграл:
+In[44]:= Integrate[x^2/(x+a)^3,x]
+Out[44]= (a (3 a+4 x))/(2 (a+x)^2)+Log[a+x]
+In[5]:= Integrate[x^2/Sqrt[a x+b], x]
+Out[5]= (2 Sqrt[b+a x] (8 b^2-4 a b x+3 a^2 x^2))/(15 a^3)
+In[1]:= Integrate[Sin[\[Alpha] x]/x, {x, -Infinity,+Infinity}, PrincipalValue->True]
+Out[1]= (\[Pi] \[Alpha])/Sqrt[\[Alpha]^2]
+In[4]:= Integrate[(x Sin[\[Alpha] x])/(x^2 + \[Beta]^2), {x, -Infinity,+Infinity}, PrincipalValue->True]
+Out[4]= (E^(-(Sqrt[\[Alpha]^2]/Sqrt[(1/\[Beta]^2)])) \[Pi] \[Alpha])/Sqrt[\[Alpha]^2] if Re[\[Beta]^2]>=0||\[Beta]^2\[NotElement]\[DoubleStruckCapitalR]
+In[6]:= Integrate[x E^(\[Alpha] x)Sin[b x], x]
+Out[6]= 1/(b^2+\[Alpha]^2)^2 E^(x \[Alpha]) (-b (b^2 x+\[Alpha] (-2+x \[Alpha])) Cos[b x]+(\[Alpha]^2 (-1+x \[Alpha])+b^2 (1+x \[Alpha])) Sin[b x])
+In[9]:= Integrate[ArcSin[x], x]
+Out[9]= Sqrt[1-x^2]+x ArcSin[x]
+In[10]:= Integrate[Sin[\[Alpha] x]/x,{x, -Infinity, +Infinity}, Assumptions->\[Alpha] > 0]
+Out[10]= \[Pi]
+In[1]:= Integrate[(x Sin[\[Alpha] x])/(x^2 + \[Beta]^2), {x, -Infinity, +Infinity}, Assumptions->{\[Alpha]>0, \[Beta]>0}]
+Out[1]= E^(-\[Alpha] \[Beta]) \[Pi]
+8) Разложить функцию в ряд Тейлора:
+In[7]:= Series[E^x, {x, 0, 7}]
+Out[7]= 1+x+x^2/2+x^3/6+x^4/24+x^5/120+x^6/720+x^7/5040+O[x]^8
+In[4]:= Series[Sqrt[x], {x, 4, 5}]
+Out[4]= 2+(x-4)/4-1/64 (x-4)^2+1/512 (x-4)^3-(5 (x-4)^4)/16384+(7 (x-4)^5)/131072+O[x-4]^6
+In[5]:= Series[Sin[Sin[x]], {x, 0, 5}]
+Out[5]= x-x^3/3+x^5/10+O[x]^6
+In[6]:= Series[Tan[x], {x, 0, 9}]
+Out[6]= x+x^3/3+(2 x^5)/15+(17 x^7)/315+(62 x^9)/2835+O[x]^10
+In[9]:= InverseSeries[Series[Tan[x], {x, 0, 9}]]
+Out[9]= x-x^3/3+x^5/5-x^7/7+x^9/9+O[x]^10
+9) Найти композицию разложений синуса и косинуса (порядок = 9). Результат записать в нормальной форме:
+In[12]:= Normal[Series[Sin[x], {x, 0, 9}], Series[Cos[x], {x, 0, 9}]]
+Out[12]= x-x^3/6+x^5/120-x^7/5040+x^9/362880+O[x]^10
+10) Найти значения сумм и произведений:
+In[9]:= Sum[1/n^2, {n, 1, Infinity}]
+Out[9]= \[Pi]^2/6
+In[10]:= Sum[Sin[n x]/n, {n, 1, Infinity}]
+Out[10]= 1/2 I (Log[1-E^(I x)]-Log[E^(-I x) (-1+E^(I x))])
+In[11]:= Sum[1/n^5, {n, 1, Infinity}]
+Out[11]= Zeta[5]
+In[12]:= Product[1-x^2/(n^2 Pi^2), {n, 1, Infinity}]
+Out[12]= Sinc[x]

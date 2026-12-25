@@ -1,0 +1,73 @@
+(* Content-type: application/vnd.wolfram.cdf.text *)
+
+(*** Wolfram CDF File ***)
+(* http://www.wolfram.com/cdf *)
+
+(* CreatedBy='Wolfram 14.1' *)
+
+(*************************************************************************)
+(*                                                                       *)
+(*                                                                       *)
+(*  This file was created under the Wolfram Enterprise licensing terms.  *)
+(*                                                                       *)
+(*       For additional information concerning CDF licensing see:        *)
+(*                                                                       *)
+(*        www.wolfram.com/cdf/adopting-cdf/licensing-options.html        *)
+(*                                                                       *)
+(*                                                                       *)
+(*                                                                       *)
+(*************************************************************************)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[      1060,         20]
+NotebookDataLength[      1494,         52]
+NotebookOptionsPosition[      2052,         51]
+NotebookOutlinePosition[      2443,         67]
+CellTagsIndexPosition[      2400,         64]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"SetDirectory", "[", 
+    RowBox[{"NotebookDirectory", "[", "]"}], "]"}], ";"}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"myText", "=", 
+    RowBox[{"Import", "[", 
+     RowBox[{"\"\<book.txt\>\"", ",", "\"\<Text\>\"", ",", 
+      RowBox[{"CharacterEncoding", "->", "\"\<UTF-8\>\""}]}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\n", 
+ RowBox[{"Print", "[", "myText", "]"}]}], "Input",
+ CellChangeTimes->{{4.003319607130945*^9, 
+  4.003319613576766*^9}},ExpressionUUID->"c3b0aeb8-d553-4548-8218-\
+d8d9154fffd8"]
+},
+WindowSize->{1144.5, 687},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"14.1 for Linux x86 (64-bit) (July 16, 2024)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"84987685-f0b3-4bc8-ae81-d47e1d21568b"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[1460, 33, 588, 16, 158, "Input",ExpressionUUID->"c3b0aeb8-d553-4548-8218-d8d9154fffd8"]
+}
+]
+*)
+
